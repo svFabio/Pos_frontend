@@ -1,0 +1,46 @@
+name: pos_frontend
+description: "A new Flutter project."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Iconos de iOS
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  provider: ^6.0.5
+
+  # Peticiones HTTP al backend
+  http: ^1.1.0
+
+  # Guardar datos en el dispositivo (token)
+  shared_preferences: ^2.2.2
+
+  # Decodificar el JWT
+  jwt_decoder: ^2.0.1
+
+  # Formateo de fechas y números
+  intl: ^0.18.1
+
+  # Impresora térmica Bluetooth
+  blue_thermal_printer: ^1.2.3
+
+  # Manejo de archivos y permisos para exportar a Excel
+  path_provider: ^2.1.1
+  open_filex: ^4.3.2
+  permission_handler: ^11.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
