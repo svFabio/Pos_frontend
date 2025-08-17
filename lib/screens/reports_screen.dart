@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:pos_frontend/models/sales_report.dart';
 import 'package:pos_frontend/services/report_service.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
@@ -48,13 +49,24 @@ class _ReportsScreenState extends State<ReportsScreen> {
 
   Future<void> _exportReport() async {
     setState(() { _isExporting = true; });
-    final success = await _reportService.exportSalesReport(_startDate, _endDate);
+
+    var status = await Permission.manageExternalStorage.request();
+    bool success = false;
+    String message = '';
+
+    if (status.isGranted) {
+        success = await _reportService.exportSalesReport(_startDate, _endDate);
+        message = success ? 'Reporte guardado en la carpeta de Descargas.' : 'Error al exportar el reporte.';
+    } else {
+        success = false;
+        message = 'Permiso de almacenamiento denegado.';
+        print(message);
+    }
+
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(success 
-              ? 'Reporte guardado en la carpeta de Descargas.' 
-              : 'Error al exportar el reporte.'),
+          content: Text(message),
           backgroundColor: success ? Colors.green : Colors.red,
         ),
       );
