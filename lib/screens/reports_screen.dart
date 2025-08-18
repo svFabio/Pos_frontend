@@ -51,16 +51,16 @@ class _ReportsScreenState extends State<ReportsScreen> {
     setState(() { _isExporting = true; });
 
     var status = await Permission.manageExternalStorage.request();
+    
     bool success = false;
     String message = '';
 
     if (status.isGranted) {
-        success = await _reportService.exportSalesReport(_startDate, _endDate);
-        message = success ? 'Reporte guardado en la carpeta de Descargas.' : 'Error al exportar el reporte.';
+      success = await _reportService.exportSalesReport(_startDate, _endDate);
+      message = success ? 'Reporte guardado en Descargas.' : 'Error al guardar el archivo.';
     } else {
-        success = false;
-        message = 'Permiso de almacenamiento denegado.';
-        print(message);
+      success = false;
+      message = 'Permiso de almacenamiento denegado.';
     }
 
     if (mounted) {
@@ -71,6 +71,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         ),
       );
     }
+    
     setState(() { _isExporting = false; });
   }
 

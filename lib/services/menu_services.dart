@@ -1,5 +1,3 @@
-// lib/services/menu_services.dart
-
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:pos_frontend/models/daily_menu.dart';
@@ -10,29 +8,28 @@ class MenuService {
   final AuthService _authService = AuthService();
 
   Future<DailyMenu?> getMenuForToday() async {
-    // Obtenemos la fecha de hoy en formato YYYY-MM-DD
     final String today = DateTime.now().toIso8601String().split('T').first;
     final url = Uri.parse('$_baseUrl/by-date?date=$today');
 
-    // Obtenemos el token guardado para autenticar la petición
+    // 1. Obtenemos el token guardado
     final String? token = await _authService.getToken();
     if (token == null) {
-      print('Error: Token no encontrado. El usuario no está autenticado.');
+      print('Error: Token no encontrado.');
       return null;
     }
 
     try {
+      // 2. Hacemos la petición AÑADIENDO LOS HEADERS
       final response = await http.get(
         url,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token', // ¡Usamos el token aquí!
+          'Authorization': 'Bearer $token', // <-- ¡La llave que faltaba!
         },
       );
 
       if (response.statusCode == 200) {
-        // Decodificamos el cuerpo de la respuesta usando nuestro modelo
-        return DailyMenu.fromJson(json.decode(response.body));
+        return DailyMenu.fromJson(json.decode(utf8.decode(response.bodyBytes)));
       } else {
         print('Error al obtener el menú: ${response.statusCode}');
         return null;
